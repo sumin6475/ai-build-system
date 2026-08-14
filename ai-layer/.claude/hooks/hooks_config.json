@@ -1,0 +1,16 @@
+{
+  "_readme": "Commands the hooks run per project. 'auto' detects from ROOT-LEVEL project files only (pyproject.toml -> ruff/pytest, package.json -> npm scripts/tsc/prettier) — monorepos need explicit commands with per-step 'cwd'. /create-rules replaces 'auto' with explicit commands during setup — keep them in sync with CLAUDE.md's Validation section. Set 'off' (or []) to disable a hook. Steps accept optional 'ok_returncodes' (e.g. [0, 5] for pytest's no-tests-collected). notify: 'fail' (macOS notification when the Stop gate blocks, plus when the auto-reflector finishes a draft) | 'all' (also on green turn-end) | 'off' (silence everything, reflector drafts included).",
+  "_explicit_example": {
+    "stop_gate": [
+      { "name": "lint", "command": ["uv", "run", "ruff", "check", "."], "cwd": "." },
+      { "name": "tests", "command": ["uv", "run", "pytest", "-q", "--tb=short"], "cwd": "." }
+    ],
+    "post_edit": {
+      "format": { ".py": ["uv", "run", "ruff", "format", "{file}"] },
+      "lint": { ".py": ["uv", "run", "ruff", "check", "{file}"] }
+    }
+  },
+  "stop_gate": "auto",
+  "post_edit": "auto",
+  "notify": "fail"
+}
